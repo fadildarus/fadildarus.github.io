@@ -7,7 +7,7 @@
     btn.addEventListener("click", function () {
       var open = links.classList.toggle("open");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
-      btn.textContent = open ? "Close" : "Menu";
+      btn.textContent = open ? "Close" : "More";
     });
   }
 

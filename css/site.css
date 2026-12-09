@@ -293,3 +293,9 @@ dialog.viewer[open] { animation: fade 0.6s var(--ease); }
   .pager .wrap { grid-template-columns: minmax(0, 1fr); }
   .pager a + a { border-top: 1px solid var(--rule); }
 }
+
+/* one item per line for lists of separate points */
+.ln { display: block; }
+.proof .ln + .ln { margin-top: 0.15rem; }
+.proof .lbl { font-family: var(--display); font-style: italic; font-size: 1.02rem; color: var(--moss); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
