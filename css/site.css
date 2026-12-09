@@ -142,8 +142,8 @@ strong { font-weight: 700; }
 /* ---------- experience ---------- */
 .roles { border-top: 1px solid var(--rule); }
 .role { display: grid; grid-template-columns: 8.5rem minmax(0, 0.95fr) minmax(0, 1.25fr); gap: clamp(1.25rem, 3vw, 3rem); padding-block: clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--rule); scroll-margin-top: calc(var(--bar) + 1rem); }
-.mark { width: 7.5rem; height: 4.5rem; display: grid; place-items: center; }
-.mark img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.mark { width: 7.5rem; height: 4.5rem; display: flex; align-items: center; }
+.mark img { height: 4.5rem; width: auto; max-width: 100%; object-fit: contain; object-position: left center; }
 .mark .mono { width: 4rem; height: 4rem; display: grid; place-items: center; border: 1px solid var(--forest); border-radius: 50%; font-family: var(--display); font-weight: 500; font-size: 1.25rem; color: var(--forest); }
 .role h2 { font-size: clamp(1.65rem, 2.5vw, 2.15rem); line-height: 1.12; color: var(--forest); font-weight: 400; }
 .role .co { margin-top: 0.55rem; font-weight: 400; }
@@ -270,7 +270,9 @@ dialog.viewer[open] { animation: fade 0.6s var(--ease); }
   .route li { padding: 0 0 1.75rem 1.5rem; }
   .route li::before { top: 0.65rem; left: -5px; }
   .role { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-  .mark { justify-content: start; height: 3.5rem; }
+  .mark { height: 3.25rem; width: 7rem; }
+  .mark img { height: 3.25rem; }
+  .mark .mono { width: 3.25rem; height: 3.25rem; font-size: 1.05rem; }
   .wins { grid-template-columns: minmax(0, 1fr); }
   .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .toc a { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
