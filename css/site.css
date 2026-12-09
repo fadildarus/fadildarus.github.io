@@ -96,15 +96,19 @@ strong { font-weight: 700; }
 .toc .t { font-family: var(--display); font-size: clamp(1.6rem, 2.4vw, 2rem); line-height: 1.1; color: var(--forest); }
 .toc .d { color: var(--moss); font-size: 0.98rem; }
 
-/* ---------- inner page header: a light toile panel ---------- */
-.page-head { position: relative; overflow: hidden; background: var(--paper); color: var(--ink); border-bottom: 1px solid var(--rule); }
-.page-head .wrap { position: relative; z-index: 1; min-height: clamp(20rem, 34vw, 27rem); display: flex; flex-direction: column; justify-content: center; padding-block: clamp(3rem, 6vw, 5rem); }
-.page-head .art { position: absolute; z-index: 0; right: max(0px, calc((100vw - var(--wrap)) / 2 - 2rem)); top: 50%; transform: translateY(-50%); height: 112%; width: auto; max-width: 52%; object-fit: contain; object-position: right center; pointer-events: none;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%); mask-image: linear-gradient(to right, transparent 0%, #000 22%); }
-.page-head .art-rhino, .page-head .art-beetles { height: 78%; }
+/* ---------- inner page header: a faint toile wash ---------- */
+.page-head { position: relative; overflow: hidden; background: var(--paper); color: var(--ink); }
+.page-head .wrap { position: relative; z-index: 1; min-height: clamp(19rem, 32vw, 26rem); display: flex; flex-direction: column; justify-content: center; padding-block: clamp(3rem, 6vw, 5rem); }
+.pattern { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0.25) 0%, #000 55%), linear-gradient(to bottom, transparent 0%, #000 14%, #000 70%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, rgba(0,0,0,0.25) 0%, #000 55%), linear-gradient(to bottom, transparent 0%, #000 14%, #000 70%, transparent 100%); mask-composite: intersect; }
+.contents { isolation: isolate; }
+.contents > .wrap { position: relative; z-index: 1; }
+.pattern-home { -webkit-mask-image: linear-gradient(to right, transparent 48%, #000 88%), linear-gradient(to bottom, transparent 0%, #000 20%, #000 75%, transparent 100%); mask-image: linear-gradient(to right, transparent 48%, #000 88%), linear-gradient(to bottom, transparent 0%, #000 20%, #000 75%, transparent 100%); }
+.contents-grid.single { grid-template-columns: minmax(0, 50rem); }
 .crumb { font-family: var(--display); font-style: italic; font-size: 1.15rem; color: var(--lagoon); }
-.page-head h1 { margin-top: 0.6rem; font-size: clamp(3.2rem, 7vw, 6.2rem); line-height: 0.95; font-weight: 300; letter-spacing: -0.01em; color: var(--forest); max-width: 52%; }
-.page-head .lede { margin-top: clamp(1.25rem, 2.5vw, 2rem); max-width: min(34rem, 50%); font-family: var(--display); font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.38; color: var(--ink); }
+.page-head h1 { margin-top: 0.6rem; font-size: clamp(3.2rem, 7vw, 6.2rem); line-height: 0.95; font-weight: 300; letter-spacing: -0.01em; color: var(--forest); }
+.page-head .lede { margin-top: clamp(1.25rem, 2.5vw, 2rem); max-width: 34rem; font-family: var(--display); font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.38; color: var(--ink); }
 
 .section { padding-block: clamp(4rem, 8vw, 7rem); }
 .section-tight { padding-top: clamp(3rem, 6vw, 5rem); }
@@ -251,7 +255,7 @@ dialog.viewer[open] { animation: fade 0.6s var(--ease); }
   .page-head .crumb, .page-head h1, .page-head .lede { animation: rise 1.3s var(--ease) both; }
   .page-head h1 { animation-delay: 0.15s; }
   .page-head .lede { animation-delay: 0.35s; }
-  .page-head .art { animation: fade 2.4s var(--ease) both; }
+  .pattern { animation: fade 2.8s var(--ease) both; }
   html.motion .reveal { opacity: 0; transform: translateY(26px); transition: opacity 1.4s var(--ease), transform 1.4s var(--ease); transition-delay: var(--d, 0s); }
   html.motion .reveal.in { opacity: 1; transform: none; }
 }
@@ -266,12 +270,9 @@ dialog.viewer[open] { animation: fade 0.6s var(--ease); }
 @media (max-width: 900px) {
   .split, .contents-head, .about-grid, .skills, .schools, .feat, .contact-grid, .work-row { grid-template-columns: minmax(0, 1fr); }
   .split-photo { min-height: 62svh; }
-  .contents-grid { grid-template-columns: minmax(0, 1fr); }
-  .page-head { display: flex; flex-direction: column; }
-  .page-head .wrap { min-height: 0; padding-bottom: 1.5rem; }
-  .page-head .art { position: static; order: 2; transform: none; height: 15rem; width: auto; max-width: 85%; margin: 0 0 2rem var(--gutter); -webkit-mask-image: none; mask-image: none; }
-  .page-head .art-rhino, .page-head .art-beetles { height: 10rem; }
-  .page-head h1, .page-head .lede { max-width: none; }
+  .contents-grid, .contents-grid.single { grid-template-columns: minmax(0, 1fr); }
+  .pattern { opacity: 0.7; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 70%, transparent 100%); }
+  .pattern-home { display: none; }
   .side-photo { position: static; max-width: 24rem; }
   .route { grid-template-columns: minmax(0, 1fr); border-top: 0; border-left: 1px solid var(--rule-light); }
   .route li { padding: 0 0 1.75rem 1.5rem; }
