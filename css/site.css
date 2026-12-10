@@ -262,8 +262,11 @@ dialog.viewer[open] { animation: fade 0.6s var(--ease); }
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 1080px) {
-  .bar-links { display: none; position: absolute; top: var(--bar); left: 0; right: 0; flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 0.5rem var(--gutter) 1rem; }
-  .bar-links.open { display: flex; }
+  .bar-links { display: flex; visibility: hidden; opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(-0.6rem); transition: clip-path 0.7s var(--ease), opacity 0.5s var(--ease), transform 0.7s var(--ease), visibility 0s linear 0.7s; position: absolute; top: var(--bar); left: 0; right: 0; flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 0.5rem var(--gutter) 1rem; }
+  .bar-links.open { visibility: visible; opacity: 1; clip-path: inset(0 0 0 0); transform: none; transition: clip-path 0.7s var(--ease), opacity 0.5s var(--ease), transform 0.7s var(--ease), visibility 0s; }
+  .bar-links li { opacity: 0; transform: translateY(-0.4rem); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); }
+  .bar-links.open li { opacity: 1; transform: none; }
+  .bar-links.open li:nth-child(2) { transition-delay: 0.05s; } .bar-links.open li:nth-child(3) { transition-delay: 0.1s; } .bar-links.open li:nth-child(4) { transition-delay: 0.15s; } .bar-links.open li:nth-child(5) { transition-delay: 0.2s; } .bar-links.open li:nth-child(6) { transition-delay: 0.25s; } .bar-links.open li:nth-child(7) { transition-delay: 0.3s; } .bar-links.open li:nth-child(8) { transition-delay: 0.35s; }
   .bar-links a { display: block; padding-block: 0.75rem; border-bottom: 1px solid var(--rule); font-size: 1.05rem; }
   .menu-btn { display: inline-block; }
 }
@@ -299,3 +302,37 @@ dialog.viewer[open] { animation: fade 0.6s var(--ease); }
 .proof .ln + .ln { margin-top: 0.15rem; }
 .proof .lbl { font-family: var(--display); font-style: italic; font-size: 1.02rem; color: var(--moss); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
+
+/* ---------- dark accents ---------- */
+.band { background: var(--forest); color: var(--ivory); padding-block: clamp(2.75rem, 5vw, 4rem); position: relative; z-index: 1; }
+.glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 3vw, 3rem); }
+.glance li { border-top: 1px solid var(--rule-light); padding-top: 1.1rem; }
+.glance .n { display: block; font-family: var(--display); font-size: clamp(1.7rem, 2.4vw, 2.2rem); line-height: 1.1; }
+.glance .d { display: block; margin-top: 0.4rem; font-size: 0.95rem; color: rgba(243, 238, 226, 0.75); line-height: 1.5; }
+.pager { background: var(--lagoon); color: var(--ivory); border-top: 0; }
+.pager .lbl { color: rgba(243, 238, 226, 0.7); }
+.pager .t { color: var(--ivory); }
+.pager a:hover .t { color: #cfe3df; }
+.pager :focus-visible { outline-color: var(--ivory); }
+.contact-card { background: var(--forest); color: var(--ivory); padding: clamp(1.5rem, 3vw, 2.5rem); border-top: 0; }
+.contact-card div { border-bottom-color: var(--rule-light); }
+.contact-card div:last-child { border-bottom: 0; }
+.contact-card dt { color: rgba(243, 238, 226, 0.75); }
+.contact-card a { color: var(--ivory); }
+/* certificate on the featured project */
+.feat-cert-row { border-bottom: 0 !important; padding-top: 1.5rem !important; }
+.feat-cert { max-width: 17rem; }
+.feat-cert a.open { background: var(--ivory); border-color: transparent; padding: 0.5rem; }
+.feat-cert a.open:hover { border-color: var(--ivory); }
+.feat-cert img { aspect-ratio: auto; }
+.feat-cert figcaption { margin-top: 0.7rem; font-size: 0.88rem; font-weight: 400; line-height: 1.5; color: rgba(243, 238, 226, 0.8); }
+@media (max-width: 900px) {
+  .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .glance { grid-template-columns: minmax(0, 1fr); }
+  .pager a + a { border-top-color: var(--rule-light); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar-links, .bar-links li { transition: none !important; }
+}
